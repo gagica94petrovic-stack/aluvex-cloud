@@ -155,7 +155,7 @@ body.leaving{opacity:0;transition:opacity .35s ease}
 .eyebrow i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .eyebrow i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2s ease-out infinite}
 @keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
-.hero h1{font-family:var(--display);font-size:var(--fs-h1);line-height:1.04;letter-spacing:-.03em;margin:clamp(1.1rem,.8rem + 1vw,1.5rem) 0 clamp(1rem,.8rem + .8vw,1.4rem);font-weight:700}
+.hero h1{font-family:var(--display);font-size:var(--fs-h1);line-height:1.04;letter-spacing:-.012em;margin:clamp(1.1rem,.8rem + 1vw,1.5rem) 0 clamp(1rem,.8rem + .8vw,1.4rem);font-weight:700}
 .hero p.lead{font-size:var(--fs-lead);color:#a9b4c8;max-width:34rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:clamp(1.75rem,1.3rem + 1.6vw,2.25rem)}
 .fade-in{opacity:0;transform:translateY(24px);animation:fadeUp .9s var(--ease) forwards;animation-delay:calc(var(--d,0)*1s + 1.2s)}
@@ -598,6 +598,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 }
 @media(max-width:600px){
   /* telefon: cela fotografija po visini (kuća i bazen), pomerena tako da se vidi levi ugao kuće */
+  /* telefon: H1 dominantniji od paragrafa (veći, malo ređi razmak slova, paragraf prigušen) */
+  .hero h1{font-size:clamp(2.25rem,1rem + 7.2vw,2.9rem);line-height:1.06;letter-spacing:-.01em;margin-bottom:1.25rem}
+  .hero p.lead{font-size:.97rem;color:#c3cddd}
+  .hero .lead-x{display:none}   /* skraćen paragraf na telefonu: staje posle „vrhunskog kvaliteta.“ */
   .hero .hero-bg{background-image:url('hero-photo-sm.webp');background-size:auto 100%;background-position:36% 50%}
   .hero .hero-bg::after{background:
     linear-gradient(180deg,rgba(6,8,13,.97) 0%,rgba(6,8,13,.72) 14%,rgba(6,8,13,.76) 30%,rgba(6,8,13,.76) 66%,rgba(6,8,13,.50) 86%,rgba(6,8,13,.93) 100%),
