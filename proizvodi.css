@@ -23,3 +23,15 @@
   #productGrid{max-width:none;gap:clamp(1.5rem,1rem + 3vw,2rem)}
   #productGrid>.p-card{flex-basis:min(100%,20rem)}
 }
+
+/* naslovi stavki u opisu kartice (Mehanizam:, Primena: ...) */
+.p-card .specs b{color:var(--text);font-weight:600}
+
+/* dugme „Pozovite nas“: uvek na dnu kartice, levo poravnato (na telefonu centrirano) */
+#productGrid>.p-card{display:flex;flex-direction:column}
+#productGrid>.p-card.hide{display:none}
+.p-card .card-body{flex:1;display:flex;flex-direction:column}
+.p-card .card-actions{margin-top:auto;padding-top:1.25rem}
+@media(max-width:600px){
+  .p-card .card-actions{display:flex;justify-content:center}
+}
