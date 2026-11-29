@@ -127,14 +127,16 @@ body.leaving{opacity:0;transition:opacity .35s ease}
     radial-gradient(1200px 700px at 78% 30%,rgba(56,189,248,.20),transparent 60%),
     radial-gradient(900px 700px at 10% 90%,rgba(129,140,248,.18),transparent 60%),
     linear-gradient(180deg,#070a12,#06080d)}
-/* hero pozadina: fotografija + overlay u bojama sajta (tamnije levo gde je tekst, svetlije desno gde se slika vidi) */
-.hero .hero-bg{background:url('hero-photo.jpg') 50% center/cover no-repeat,var(--bg)}
-@media(min-width:1441px){.hero .hero-bg{background-image:url('hero-photo-xl.jpg')}}
+/* hero pozadina: fotografija (WebP, 3 veličine) + overlay u bojama sajta.
+   Desktop: tamnije levo gde je tekst (preko neba), svetlije desno gde se vidi vila.
+   Telefon/tablet: fotografija je iza cele sekcije i teksta, sa tamnim overlayem za čitljivost. */
+.hero .hero-bg{background:url('hero-photo.webp') 88% 50%/cover no-repeat,var(--bg)}
+@media(min-width:1441px){.hero .hero-bg{background-image:url('hero-photo-xl.webp')}}
 .hero .hero-bg::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(6,8,13,.90) 0%,rgba(6,8,13,.78) 24%,rgba(6,8,13,.46) 48%,rgba(6,8,13,.30) 68%,rgba(6,8,13,.46) 88%,rgba(6,8,13,.72) 100%),
-  linear-gradient(180deg,rgba(6,8,13,.58) 0%,rgba(6,8,13,0) 22%,rgba(6,8,13,0) 68%,rgba(6,8,13,.97) 100%),
-  radial-gradient(900px 640px at 82% 40%,rgba(56,189,248,.16),transparent 65%),
-  radial-gradient(760px 520px at 8% 100%,rgba(129,140,248,.20),transparent 65%)}
+  linear-gradient(90deg,rgba(6,8,13,.88) 0%,rgba(6,8,13,.84) 34%,rgba(6,8,13,.78) 50%,rgba(6,8,13,.38) 65%,rgba(6,8,13,.10) 82%,rgba(6,8,13,.22) 100%),
+  linear-gradient(180deg,rgba(6,8,13,.55) 0%,rgba(6,8,13,0) 22%,rgba(6,8,13,0) 70%,rgba(6,8,13,.97) 100%),
+  radial-gradient(900px 640px at 82% 40%,rgba(56,189,248,.10),transparent 65%),
+  radial-gradient(760px 520px at 8% 100%,rgba(129,140,248,.18),transparent 65%)}
 /* tekst preko slike: svetliji i jači kontrast */
 .hero p.lead{color:#dbe3ef;text-shadow:0 1px 14px rgba(3,5,10,.9)}
 .hero .eyebrow{background:rgba(6,8,13,.62);border-color:rgba(255,255,255,.16);color:#d6deec}
@@ -583,17 +585,17 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 }
 
 /* ==========================================================
-   MOBILNI / TABLET (<=1040px): hero fotografija je pozadina cele hero sekcije,
-   preko nje tamni overlay u bojama sajta za maksimalnu čitljivost teksta.
-   Tablet (601–1040px): slika centrirana. Telefon (<=600px): slika pomerena udesno.
+   MOBILNI / TABLET (<=1040px): fotografija je pozadina cele hero sekcije (iza teksta),
+   preko nje tamni overlay u bojama sajta; najtamniji je iza teksta, a ivice se stapaju u pozadinu.
+   Telefon (<=600px): isečen kadar sa vilom (hero-photo-sm.webp), pomeren udesno.
    ========================================================== */
 @media(max-width:1040px){
-  .hero .hero-bg{background:url('hero-photo.jpg') 50% 50%/cover no-repeat,var(--bg)}
+  .hero .hero-bg{background:url('hero-photo.webp') 76% 50%/cover no-repeat,var(--bg)}
   .hero .hero-bg::after{background:
-    linear-gradient(180deg,rgba(6,8,13,1) 0%,rgba(6,8,13,1) 11%,rgba(6,8,13,.6) 30%,rgba(6,8,13,.64) 62%,rgba(6,8,13,.82) 80%,rgba(6,8,13,1) 90%,rgba(6,8,13,1) 100%),
-    radial-gradient(120% 60% at 90% 0%,rgba(56,189,248,.22),transparent 60%),
-    radial-gradient(120% 60% at 0% 100%,rgba(129,140,248,.24),transparent 60%)}
+    linear-gradient(180deg,rgba(6,8,13,.97) 0%,rgba(6,8,13,.74) 14%,rgba(6,8,13,.76) 30%,rgba(6,8,13,.76) 66%,rgba(6,8,13,.74) 82%,rgba(6,8,13,.97) 100%),
+    radial-gradient(120% 60% at 90% 0%,rgba(56,189,248,.18),transparent 60%),
+    radial-gradient(120% 60% at 0% 100%,rgba(129,140,248,.20),transparent 60%)}
 }
 @media(max-width:600px){
-  .hero .hero-bg{background-size:auto 78%;background-position:96% 50%}
+  .hero .hero-bg{background-image:url('hero-photo-sm.webp');background-position:62% 50%}
 }
