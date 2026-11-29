@@ -597,5 +597,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     radial-gradient(120% 60% at 0% 100%,rgba(129,140,248,.20),transparent 60%)}
 }
 @media(max-width:600px){
-  .hero .hero-bg{background-image:url('hero-photo-sm.webp');background-position:62% 50%}
+  /* telefon: cela fotografija po visini (kuća i bazen), pomerena tako da se vidi levi ugao kuće */
+  .hero .hero-bg{background-image:url('hero-photo-sm.webp');background-size:auto 100%;background-position:36% 50%}
+  .hero .hero-bg::after{background:
+    linear-gradient(180deg,rgba(6,8,13,.97) 0%,rgba(6,8,13,.72) 14%,rgba(6,8,13,.76) 30%,rgba(6,8,13,.76) 66%,rgba(6,8,13,.50) 86%,rgba(6,8,13,.93) 100%),
+    radial-gradient(120% 60% at 90% 0%,rgba(56,189,248,.18),transparent 60%),
+    radial-gradient(120% 60% at 0% 100%,rgba(129,140,248,.20),transparent 60%)}
 }
