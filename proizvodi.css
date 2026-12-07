@@ -1,7 +1,48 @@
 /* ==========================================================
    AluVex — proizvodi.css (samo za proizvodi.html)
    Katalog: kartice sa fotografijom u kvadratnom kadru (ceo proizvod je vidljiv).
+   Hero: tehnički nacrt (prozor, klizna vrata, presek profila) na milimetarskoj mreži.
    ========================================================== */
+
+/* ---------- hero: nacrt ----------
+   Slojevi (od dna): .hero-bg (gradijent) · .hero-grid (mreža) · .hero-plan (nacrt) · ::before (veo iza teksta).
+   Veo zatamnjuje sredinu da naslov ostane čitljiv; nacrt je najjasniji levo i desno.
+   Linije se „iscrtaju“ jednom pri učitavanju (bpDraw/bpIn su u style.css), posle toga je sve statično. */
+.page-hero .hero-grid{opacity:1;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:1.4rem 1.4rem;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 50%,transparent 100%)}
+.page-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 78% at 50% 56%,rgba(6,8,13,.9) 0%,rgba(6,8,13,.62) 62%,rgba(6,8,13,0) 100%),
+    linear-gradient(180deg,rgba(6,8,13,.5) 0%,rgba(6,8,13,0) 22%,rgba(6,8,13,0) 74%,var(--bg) 100%)}
+.hero-plan{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;opacity:.62;pointer-events:none}
+.hp .ln{fill:none;stroke:#a9bcd8;stroke-width:1.3;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:bpDraw 1.9s var(--ease) var(--dl,.5s) forwards}
+.hp circle.ln{stroke:var(--accent)}
+.hp .fl{fill:rgba(56,189,248,.09);stroke:none;opacity:0;animation:bpIn .9s ease calc(var(--dl,.5s) + 1.3s) forwards}
+.hp .tx{opacity:0;animation:bpIn .7s ease calc(var(--dl,.5s) + 1.3s) forwards}
+.hp text{font-family:var(--display);font-size:11px;fill:#8d99ae;letter-spacing:.14em;text-transform:uppercase}
+.hp text.b{font-size:12px;font-weight:700;fill:var(--accent);letter-spacing:0}
+.hp .g1{--dl:.5s}.hp .g2{--dl:.9s}.hp .g3{--dl:1.3s}
+.page-hero.off .hp *{animation-play-state:paused!important}
+@media(max-width:1040px){.hero-plan{opacity:.5}}
+/* telefon: poseban, krupniji nacrt (hero-plan-m) sa više detalja; nacrt je na traci iznad i ispod teksta,
+   a veo zatamnjuje samo srednji deo gde stoji naslov. Paragraf je skraćen (ostaje prva rečenica). */
+.hero-plan-m{display:none}
+.hero-plan-m text{font-size:9px;letter-spacing:.1em}
+.hero-plan-m .gs text{font-size:18px}
+.hero-plan-m .gs .ln{stroke-width:2.4}
+@media(max-width:600px){.page-hero .lead-x{display:none}}
+@media(max-width:520px){
+  .hero-plan:not(.hero-plan-m){display:none}
+  .hero-plan-m{display:block;opacity:.95}
+  .page-hero{min-height:110vw}   /* visina = proporcija crteža (400×440), da se ništa ne odseče */
+  .page-hero::before{background:linear-gradient(180deg,rgba(6,8,13,.35) 0%,rgba(6,8,13,0) 16%,rgba(6,8,13,.8) 27%,rgba(6,8,13,.8) 60%,rgba(6,8,13,0) 70%,rgba(6,8,13,0) 94%,var(--bg) 100%)}
+  .hp .ln{stroke:#b8cae3;stroke-width:1.4}
+  .hp text{fill:#9fb0c9}
+}
+@media(prefers-reduced-motion:reduce){
+  .hp .ln{stroke-dashoffset:0;animation:none}
+  .hp .fl,.hp .tx{opacity:1;animation:none}
+}
 
 /* mreža kataloga: kartice su manje i centrirane (i kad je poslednji red nepun) */
 #productGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:64rem;margin-inline:auto}
