@@ -247,26 +247,54 @@ a.pcard{--fw:clamp(1.5px,.075rem + .06vw,2.5px);--ri:calc(var(--radius) - var(--
     linear-gradient(145deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 32%,rgba(6,8,13,0) 62%,rgba(6,8,13,.5) 100%),
     url('aluminum.jpg');
   background-size:260% 100%,100% 100%,760px 285px;background-repeat:no-repeat,no-repeat,repeat;background-position:160% 0,0 0,0 0;
-  --pc-sh:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.55),inset -1px 0 0 rgba(0,0,0,.3),
-    0 0 0 1px rgba(3,5,10,.85),0 14px 24px -14px rgba(0,0,0,.8);box-shadow:var(--pc-sh);
-  }
+  --pc-in:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.55),inset -1px 0 0 rgba(0,0,0,.3);
+  --pc-sh:var(--pc-in),0 0 0 1px rgba(3,5,10,.85),0 14px 24px -14px rgba(0,0,0,.8);
+  /* hover: tamni obod ramа postaje svetlo plavi, ispod kartice se pojavi meki glow u bojama sajta */
+  --pc-sh-h:var(--pc-in),0 0 0 1px rgba(56,189,248,.7),0 20px 34px -16px rgba(0,0,0,.9),0 0 30px -6px rgba(56,189,248,.4),0 12px 54px -12px rgba(129,140,248,.42);
+  box-shadow:var(--pc-sh);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .pcard .pc-media{position:absolute;inset:var(--fw);z-index:-2;border-radius:var(--ri);overflow:hidden;background:var(--bg2)}
 .pcard .pc-bg{display:block;width:100%;height:100%;object-fit:cover}
+/* svetlosni prelaz preko fotografije (samo transform + opacity; fotografija se ne zumira).
+   Van hovera: sjaj se utopi (opacity), pa se tiho vrati na početnu poziciju. */
+.pcard .pc-media::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:48%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.07) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.07) 70%,transparent 100%);
+  transform:translateX(-140%) skewX(-18deg);opacity:0;transition:opacity .25s,transform 0s .25s}
 /* uvučeni rub: tamna linija + senka na gornjoj ivici slike i svetla linija na donjoj ivici rama */
 .pcard::before{content:"";position:absolute;pointer-events:none;inset:var(--fw);border-radius:var(--ri);z-index:1;opacity:1;
   background:linear-gradient(180deg,rgba(6,8,13,.5) 0%,rgba(6,8,13,.14) 30%,rgba(6,8,13,0) 48%);
   box-shadow:inset 0 0 0 1px rgba(3,5,10,.75),inset 0 10px 18px -6px rgba(0,0,0,.55),0 0 0 1px rgba(3,5,10,.55),0 1px 0 1px rgba(255,255,255,.28);
   transition:none}
 .pcard::after{content:"";position:absolute;left:var(--fw);right:var(--fw);bottom:var(--fw);height:50%;z-index:0;pointer-events:none;border-radius:0 0 var(--ri) var(--ri);
-  background:linear-gradient(to top,rgba(6,8,13,.94) 0%,rgba(6,8,13,.87) 38%,rgba(6,8,13,.55) 70%,rgba(6,8,13,0) 100%)}
+  background:linear-gradient(to top,rgba(6,8,13,.94) 0%,rgba(6,8,13,.87) 38%,rgba(6,8,13,.55) 70%,rgba(6,8,13,0) 100%);
+  transition:opacity .35s var(--ease)}
 .pcard .card-body{display:flex;align-items:center;gap:.9rem;padding:clamp(1rem,.7rem + 1vw,1.4rem)}
 .pcard .card-body h3{margin:0;color:#fff;text-shadow:0 1px 12px rgba(3,5,10,.7)}
-/* „Saznaj više“: tekst + okruglo dugme sa strelicom u gradijentu sajta */
-.pcard .more{display:inline-flex;margin:0}
-.pcard .more svg{flex:none;width:2.25rem;height:2.25rem;padding:.6rem;border-radius:50%;color:#0b121d;background-color:#9aa4b5;background-image:linear-gradient(145deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(6,8,13,.28) 100%),url('aluminum.jpg');background-size:100% 100%,760px 285px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 1px rgba(3,5,10,.8),0 5px 12px -4px rgba(0,0,0,.7)}
-@media(hover:hover){a.pcard:hover .more svg{transform:none}}
-@media(hover:hover){a.pcard:hover{box-shadow:var(--pc-sh)}}  /* bez hover efekta: ponovi osnovnu senku (inače je menja opšte .card:hover) */
+/* „Saznaj više“: okruglo aluminijumsko dugme sa strelicom; na hover se preliva u gradijent sajta */
+.pcard .more{position:relative;flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;margin:0;border-radius:50%;overflow:hidden;color:#0b121d;
+  background-color:#9aa4b5;background-image:linear-gradient(145deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%,rgba(6,8,13,.28) 100%),url('aluminum.jpg');background-size:100% 100%,760px 285px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 1px rgba(3,5,10,.8),0 5px 12px -4px rgba(0,0,0,.7);
+  transition:transform .3s var(--ease)}
+.pcard .more::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:0;transition:opacity .25s}
+.pcard .more svg{position:relative;flex:none;width:1.05rem;height:1.05rem;transition:none}
+/* strelica „izleti“ udesno i uleti sa leve strane: jasan znak da je kartica link */
+@keyframes pcArrow{0%{transform:translateX(0);opacity:1}40%{transform:translateX(190%);opacity:0}41%{transform:translateX(-190%);opacity:0}100%{transform:none;opacity:1}}
+@media(hover:hover){
+  a.pcard:hover,a.pcard:focus-visible{transform:translateY(-3px) scale(1.025);box-shadow:var(--pc-sh-h)}   /* lift ≤ rast ivice: kursor na donjem rubu ne trepće */
+  a.pcard:hover::after,a.pcard:focus-visible::after{opacity:.82}                                         /* tamni sloj popusti: fotografija „diše“ */
+  a.pcard:hover .pc-media::after,a.pcard:focus-visible .pc-media::after{opacity:1;transform:translateX(330%) skewX(-18deg);transition:opacity .1s,transform .75s cubic-bezier(.4,.1,.3,1)}
+  a.pcard:hover .more,a.pcard:focus-visible .more{transform:scale(1.08)}
+  a.pcard:hover .more::before,a.pcard:focus-visible .more::before{opacity:1}
+  a.pcard:hover .more svg,a.pcard:focus-visible .more svg{transform:none;animation:pcArrow .5s var(--ease)}   /* transform:none poništava opšte .card:hover .more svg */
+}
+/* pritisak (miš i dodir): kartica se blago utisne */
+a.pcard:active{transform:scale(.985);transition-duration:.12s}
+@media(prefers-reduced-motion:reduce){
+  a.pcard:hover,a.pcard:focus-visible{transform:none}
+  a.pcard:active{transform:none}
+  .pcard .pc-media::after{display:none}
+  a.pcard:hover .more svg,a.pcard:focus-visible .more svg{animation:none}
+}
 
 /* ---------- galerija ---------- */
 .gallery{background:var(--bg2)}
